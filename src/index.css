@@ -1,0 +1,272 @@
+@import "tailwindcss";
+@import "./styles/design-tokens.css";
+
+:root {
+  --studio-bg-light: var(--color-background);
+  --studio-bg-dark: var(--color-obsidian-surface);
+  --studio-surface-light: var(--color-surface-bright);
+  --studio-surface-dark: var(--color-obsidian-container);
+  --studio-surface-low-light: var(--color-surface-container-low);
+  --studio-surface-low-dark: var(--color-obsidian-container-low);
+  --studio-surface-high-light: var(--color-surface-container);
+  --studio-surface-high-dark: var(--color-obsidian-container-high);
+
+  --studio-ink-light: var(--color-on-surface);
+  --studio-ink-dark: var(--color-obsidian-on-surface);
+  --studio-muted-light: var(--color-on-surface-variant);
+  --studio-muted-dark: var(--color-obsidian-on-surface-variant);
+
+  --studio-rule-light: var(--color-outline-variant);
+  --studio-rule-dark: var(--color-obsidian-outline-variant);
+  --studio-rule-strong-light: var(--color-outline);
+  --studio-rule-strong-dark: var(--color-obsidian-outline);
+
+  --studio-accent-light: var(--color-primary);
+  --studio-accent-dark: var(--color-vermilion-signal);
+  --studio-brass-light: var(--color-secondary);
+  --studio-brass-dark: var(--color-brass-gilt);
+  --studio-cobalt-light: var(--color-tertiary);
+  --studio-cobalt-dark: var(--color-telemetry-cyan);
+
+  /* Fallback defaults before @supports light-dark() */
+  --studio-bg: var(--studio-bg-light);
+  --studio-surface: var(--studio-surface-light);
+  --studio-surface-low: var(--studio-surface-low-light);
+  --studio-surface-high: var(--studio-surface-high-light);
+  --studio-ink: var(--studio-ink-light);
+  --studio-muted: var(--studio-muted-light);
+  --studio-rule: var(--studio-rule-light);
+  --studio-rule-strong: var(--studio-rule-strong-light);
+  --studio-accent: var(--studio-accent-light);
+  --studio-brass: var(--studio-brass-light);
+  --studio-cobalt: var(--studio-cobalt-light);
+  --studio-scrollbar-track: #e5dfd2;
+  --studio-scrollbar-thumb: #6e737d;
+
+  color-scheme: light dark;
+
+  @media (prefers-color-scheme: dark) {
+    --studio-bg: var(--studio-bg-dark);
+    --studio-surface: var(--studio-surface-dark);
+    --studio-surface-low: var(--studio-surface-low-dark);
+    --studio-surface-high: var(--studio-surface-high-dark);
+    --studio-ink: var(--studio-ink-dark);
+    --studio-muted: var(--studio-muted-dark);
+    --studio-rule: var(--studio-rule-dark);
+    --studio-rule-strong: var(--studio-rule-strong-dark);
+    --studio-accent: var(--studio-accent-dark);
+    --studio-brass: var(--studio-brass-dark);
+    --studio-cobalt: var(--studio-cobalt-dark);
+    --studio-scrollbar-track: #121720;
+    --studio-scrollbar-thumb: #6e7787;
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --studio-bg: light-dark(var(--studio-bg-light), var(--studio-bg-dark));
+    --studio-surface: light-dark(var(--studio-surface-light), var(--studio-surface-dark));
+    --studio-surface-low: light-dark(var(--studio-surface-low-light), var(--studio-surface-low-dark));
+    --studio-surface-high: light-dark(var(--studio-surface-high-light), var(--studio-surface-high-dark));
+    --studio-ink: light-dark(var(--studio-ink-light), var(--studio-ink-dark));
+    --studio-muted: light-dark(var(--studio-muted-light), var(--studio-muted-dark));
+    --studio-rule: light-dark(var(--studio-rule-light), var(--studio-rule-dark));
+    --studio-rule-strong: light-dark(var(--studio-rule-strong-light), var(--studio-rule-strong-dark));
+    --studio-accent: light-dark(var(--studio-accent-light), var(--studio-accent-dark));
+    --studio-brass: light-dark(var(--studio-brass-light), var(--studio-brass-dark));
+    --studio-cobalt: light-dark(var(--studio-cobalt-light), var(--studio-cobalt-dark));
+    --studio-scrollbar-track: light-dark(#e5dfd2, #121720);
+    --studio-scrollbar-thumb: light-dark(#6e737d, #6e7787);
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  accent-color: var(--studio-accent);
+  scrollbar-color: var(--studio-scrollbar-thumb) var(--studio-scrollbar-track);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  font-family: var(--font-body-md), system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--studio-bg);
+  color: var(--studio-ink);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--studio-accent);
+  color: var(--color-vellum-paper);
+}
+
+/* Component-specific light/dark mode plates (re-specifying inherited color per Modern Web Guidance) */
+.surface-plate-limestone {
+  color-scheme: only light;
+  background-color: var(--color-surface-bright);
+  color: var(--color-on-surface);
+  accent-color: var(--color-primary);
+}
+
+.surface-plate-obsidian {
+  color-scheme: only dark;
+  background-color: var(--color-obsidian-surface);
+  color: var(--color-obsidian-on-surface);
+  accent-color: var(--color-vermilion-signal);
+}
+
+/* Typography classes wired directly to DESIGN.md @theme tokens */
+.font-monument {
+  font-family: var(--font-display-monument), sans-serif;
+  text-transform: uppercase;
+}
+
+.font-grotesque {
+  font-family: var(--font-body-md), system-ui, sans-serif;
+}
+
+.font-telemetry {
+  font-family: var(--font-telemetry-md), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Architectural Art Deco double-rule & stepped frame helpers */
+.deco-double-frame {
+  border: 1px solid var(--studio-rule-strong);
+  outline: 1px solid var(--studio-rule);
+  outline-offset: -5px;
+}
+
+/* Subtle telemetry drafting grid background */
+.telemetry-grid-bg {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--studio-rule) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--studio-rule) 42%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Accessible tab underline indicator using real border (Forced Colors safe) */
+[role="tab"] {
+  position: relative;
+}
+
+[role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  border-block-end: 3px solid var(--studio-accent);
+}
+
+/* Responsive Apollo Specification Table per Modern Web Guidance */
+.spec-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--studio-rule-strong);
+  background-color: var(--studio-surface);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.spec-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-block-end: 1px solid var(--studio-rule);
+  vertical-align: top;
+}
+
+.spec-table thead th {
+  background-color: var(--studio-surface-high);
+  color: var(--studio-ink);
+  border-block-end: 1px solid var(--studio-rule-strong);
+  font-weight: 600;
+}
+
+.spec-table tbody tr:last-child th,
+.spec-table tbody tr:last-child td {
+  border-block-end: none;
+}
+
+.spec-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background-color: var(--studio-surface);
+  font-weight: 600;
+}
+
+@container (width < 640px) {
+  .spec-table,
+  .spec-table thead,
+  .spec-table tbody,
+  .spec-table tr,
+  .spec-table th,
+  .spec-table td {
+    display: block;
+  }
+
+  .spec-table thead {
+    display: none;
+  }
+
+  .spec-table tbody tr {
+    border-block-end: 2px solid var(--studio-rule-strong);
+    padding-block-end: 8px;
+  }
+
+  .spec-table tbody th {
+    position: static;
+    background-color: var(--studio-surface-low);
+    border-block-end: 1px solid var(--studio-rule);
+  }
+
+  .spec-table td[data-col-label]::before {
+    content: attr(data-col-label) ": ";
+    font-weight: 600;
+    color: var(--studio-muted);
+  }
+}
+
+@media (forced-colors: active) {
+  .deco-double-frame,
+  .spec-table-region {
+    border-color: CanvasText;
+  }
+  [role="tab"][aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
