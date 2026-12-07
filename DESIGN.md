@@ -1,300 +1,216 @@
 ---
 version: alpha
-name: Civic Astronautics (1960s NASA x American Art Deco)
-description: Monumental American civic-aerospace design system fusing 1960s Apollo flight-manual precision with 1930s Art Deco architectural geometry.
+name: Sovereign Monolith (1960s NASA x American Art Deco)
+description: Luxury civic-aerospace brand system uniting 1930s Rockefeller and Hoover Dam cast-bronze monumentality with 1960s Apollo night-launch rigor.
 colors:
-  background: "#F4F1EA"
-  on-background: "#111317"
-  surface: "#F4F1EA"
-  surface-bright: "#FAF8F4"
-  surface-dim: "#E4DECF"
-  surface-container-lowest: "#FAF8F4"
-  surface-container-low: "#ECE7DC"
-  surface-container: "#E5DFD2"
-  surface-container-high: "#DCD4C4"
-  surface-container-highest: "#CFC6B4"
-  on-surface: "#111317"
-  on-surface-variant: "#434852"
-  outline: "#6E737D"
-  outline-variant: "#C4BDAE"
-  primary: "#B83216"
-  on-primary: "#FAF8F4"
-  primary-container: "#F7DFD9"
-  on-primary-container: "#5C1405"
-  secondary: "#785822"
-  on-secondary: "#FAF8F4"
-  secondary-container: "#EFE3CA"
-  on-secondary-container: "#3B2908"
-  tertiary: "#1B3B5A"
+  background: "#060709"
+  on-background: "#F2EFE9"
+  surface: "#060709"
+  surface-dim: "#040507"
+  surface-bright: "#161B24"
+  surface-container-lowest: "#040507"
+  surface-container-low: "#0B0E13"
+  surface-container: "#10141C"
+  surface-container-high: "#171D27"
+  surface-container-highest: "#202734"
+  on-surface: "#F2EFE9"
+  on-surface-variant: "#9BA3AE"
+  outline: "#5A6472"
+  outline-variant: "#1E2530"
+  primary: "#C5A059"
+  on-primary: "#060709"
+  primary-container: "#241D10"
+  on-primary-container: "#E2C381"
+  secondary: "#C83219"
+  on-secondary: "#FFFFFF"
+  secondary-container: "#38100A"
+  on-secondary-container: "#FFB4A6"
+  tertiary: "#1E4477"
   on-tertiary: "#FAF8F4"
-  tertiary-container: "#D8E5F2"
-  on-tertiary-container: "#0B1E33"
-  error: "#A61C1C"
-  on-error: "#FAF8F4"
-  inverse-surface: "#111317"
-  inverse-on-surface: "#ECE8DF"
-  obsidian-surface: "#0C0F14"
-  obsidian-container-low: "#121720"
-  obsidian-container: "#171D28"
-  obsidian-container-high: "#202836"
-  obsidian-on-surface: "#ECE8DF"
-  obsidian-on-surface-variant: "#A8AEB8"
-  obsidian-outline: "#474F5C"
-  obsidian-outline-variant: "#283140"
-  brass-gilt: "#D4AC63"
-  brass-burnished: "#7A5A22"
-  vermilion-signal: "#E85535"
-  telemetry-cyan: "#6DB3D8"
-  stainless-lustre: "#C9CFD6"
-  saturn-black: "#111317"
-  vellum-paper: "#FAF8F4"
+  tertiary-container: "#0E223D"
+  on-tertiary-container: "#B6D4FF"
+  error: "#E04F3E"
+  on-error: "#060709"
+  inverse-surface: "#F2EFE9"
+  inverse-on-surface: "#060709"
+  obsidian-void: "#060709"
+  bronze-cast: "#C5A059"
+  brass-burnished: "#E2C381"
+  bronze-deep: "#7A5C22"
+  bone-limestone: "#F2EFE9"
+  alabaster-sheet: "#FAF8F4"
+  limestone-rule: "#CFC9BC"
+  vermilion-vector: "#E24329"
+  nominal-telemetry: "#3CA885"
 typography:
+  display-colossal:
+    fontFamily: Antonio
+    fontSize: 136px
+    fontWeight: 700
+    lineHeight: 0.88
+    letterSpacing: 0.06em
   display-monument:
-    fontFamily: Barlow Condensed
-    fontSize: 72px
+    fontFamily: Antonio
+    fontSize: 88px
     fontWeight: 700
-    lineHeight: 0.95
-    letterSpacing: 0.04em
-  display-lg:
-    fontFamily: Barlow Condensed
-    fontSize: 52px
+    lineHeight: 0.92
+    letterSpacing: 0.06em
+  headline-chapter:
+    fontFamily: Antonio
+    fontSize: 56px
     fontWeight: 700
-    lineHeight: 1
-    letterSpacing: 0.03em
-  headline-lg:
-    fontFamily: Barlow Condensed
-    fontSize: 36px
+    lineHeight: 0.96
+    letterSpacing: 0.05em
+  headline-architectural:
+    fontFamily: Jost
+    fontSize: 28px
     fontWeight: 600
-    lineHeight: 1.08
-    letterSpacing: 0.02em
-  headline-md:
-    fontFamily: Barlow Condensed
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 1.18
-    letterSpacing: 0.02em
-  headline-sm:
-    fontFamily: IBM Plex Sans
-    fontSize: 18px
-    fontWeight: 600
-    lineHeight: 1.35
-    letterSpacing: -0.01em
-  body-lg:
+    lineHeight: 1.15
+    letterSpacing: 0.14em
+  body-editorial:
     fontFamily: IBM Plex Sans
     fontSize: 18px
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   body-md:
     fontFamily: IBM Plex Sans
     fontSize: 16px
     fontWeight: 400
     lineHeight: 1.6
-  body-sm:
-    fontFamily: IBM Plex Sans
-    fontSize: 14px
-    fontWeight: 400
-    lineHeight: 1.5
-  telemetry-lg:
+  telemetry-header:
     fontFamily: IBM Plex Mono
-    fontSize: 16px
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: 0.02em
-  telemetry-md:
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: 0.16em
+  telemetry-data:
     fontFamily: IBM Plex Mono
     fontSize: 14px
     fontWeight: 500
-    lineHeight: 1.45
-    letterSpacing: 0.03em
-  telemetry-sm:
-    fontFamily: IBM Plex Mono
-    fontSize: 13px
-    fontWeight: 500
     lineHeight: 1.4
-    letterSpacing: 0.04em
+    letterSpacing: 0.05em
 rounded:
   none: 0px
-  xs: 1px
-  sm: 2px
-  md: 4px
-  full: 9999px
+  step: 6px
 spacing:
   hairline: 1px
-  step: 4px
   unit: 8px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  2xl: 48px
-  3xl: 64px
-  4xl: 96px
-  gutter: 24px
-  container-max: 1360px
+  sm: 16px
+  md: 24px
+  lg: 40px
+  xl: 64px
+  2xl: 96px
+  3xl: 144px
+  gutter: 48px
+  container-max: 1440px
 components:
-  button-primary:
+  cta-sovereign:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.telemetry-sm}"
+    typography: "{typography.telemetry-header}"
     rounded: "{rounded.none}"
-    height: 44px
-    padding: 12px
-  button-primary-hover:
-    backgroundColor: "{colors.on-primary-container}"
-    textColor: "{colors.on-primary}"
-  button-monolith:
-    backgroundColor: "{colors.saturn-black}"
-    textColor: "{colors.vellum-paper}"
-    typography: "{typography.telemetry-sm}"
-    rounded: "{rounded.none}"
-    height: 44px
-    padding: 12px
-  button-secondary:
-    backgroundColor: "{colors.surface-container-low}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.telemetry-sm}"
-    rounded: "{rounded.none}"
-    height: 44px
-    padding: 12px
-  dossier-sheet:
-    backgroundColor: "{colors.surface-bright}"
-    textColor: "{colors.on-surface}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.xl}"
-  telemetry-panel-dark:
-    backgroundColor: "{colors.obsidian-container}"
-    textColor: "{colors.obsidian-on-surface}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.lg}"
-  spec-table-header:
-    backgroundColor: "{colors.surface-container}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.telemetry-sm}"
-    padding: "{spacing.sm}"
-  input-command:
-    backgroundColor: "{colors.surface-bright}"
-    textColor: "{colors.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.xs}"
-    height: 44px
-    padding: "{spacing.md}"
-  console-canvas-dark:
-    backgroundColor: "{colors.obsidian-surface}"
-    textColor: "{colors.brass-gilt}"
-    typography: "{typography.display-lg}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.xl}"
-  telemetry-readout-dark:
-    backgroundColor: "{colors.obsidian-surface}"
-    textColor: "{colors.telemetry-cyan}"
-    typography: "{typography.telemetry-md}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.sm}"
-  signal-alert-dark:
-    backgroundColor: "{colors.obsidian-surface}"
-    textColor: "{colors.vermilion-signal}"
-    typography: "{typography.telemetry-sm}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.sm}"
-  medallion-plaque-dark:
-    backgroundColor: "{colors.obsidian-outline-variant}"
-    textColor: "{colors.stainless-lustre}"
-    typography: "{typography.telemetry-sm}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.md}"
-  fiducial-marker:
-    backgroundColor: "{colors.obsidian-outline}"
-    textColor: "{colors.vellum-paper}"
-    typography: "{typography.telemetry-sm}"
-    rounded: "{rounded.none}"
-    padding: "{spacing.xs}"
-  brass-seal-banner:
+    height: 52px
+    padding: 16px
+  cta-sovereign-hover:
     backgroundColor: "{colors.brass-burnished}"
-    textColor: "{colors.vellum-paper}"
-    typography: "{typography.telemetry-sm}"
+    textColor: "{colors.obsidian-void}"
+  cta-mission:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-secondary}"
+    typography: "{typography.telemetry-header}"
+    rounded: "{rounded.none}"
+    height: 52px
+    padding: 16px
+  monolith-spread:
+    backgroundColor: "{colors.obsidian-void}"
+    textColor: "{colors.bone-limestone}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.2xl}"
+  heraldry-plinth:
+    backgroundColor: "{colors.surface-container}"
+    textColor: "{colors.bronze-cast}"
+    typography: "{typography.headline-architectural}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.xl}"
+  trajectory-callout:
+    backgroundColor: "{colors.obsidian-void}"
+    textColor: "{colors.vermilion-vector}"
+    typography: "{typography.telemetry-data}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.sm}"
+  telemetry-go-indicator:
+    backgroundColor: "{colors.obsidian-void}"
+    textColor: "{colors.nominal-telemetry}"
+    typography: "{typography.telemetry-header}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.sm}"
+  letterhead-sheet:
+    backgroundColor: "{colors.bone-limestone}"
+    textColor: "{colors.obsidian-void}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.xl}"
+  letterhead-seal-caption:
+    backgroundColor: "{colors.alabaster-sheet}"
+    textColor: "{colors.bronze-deep}"
+    typography: "{typography.telemetry-header}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.sm}"
+  spec-cell-limestone:
+    backgroundColor: "{colors.limestone-rule}"
+    textColor: "{colors.obsidian-void}"
+    typography: "{typography.telemetry-data}"
     rounded: "{rounded.none}"
     padding: "{spacing.sm}"
 ---
 
-# Civic Astronautics Design System
+# Sovereign Monolith Design System
 
 ## Overview
 
-Civic Astronautics fuses two zeniths of twentieth-century American engineering confidence: the architectural monumentality of **1930s American Art Deco** and the stark operational rigor of **1960s NASA Apollo, Gemini, and Saturn V flight documentation**.
+**Sovereign Monolith** (`DCO-STD-002`) is a museum-grade civic-aerospace brand architecture uniting **1930s American Art Deco monumentality** (30 Rockefeller Center, Hoover Dam's cast-bronze *Winged Figures of the Republic*, William Van Alen's Chrysler sunburst spire) with **1960s NASA Apollo & Lockheed Skunk Works operational rigor** (Saturn V night rollouts under xenon searchlights, `MSC Form 29` flight plans, and `NASA S-66-6048` orbital mechanics plots).
 
-Designed for a sovereign aerospace and defense prime spanning **autonomous systems and robotics**, **defense intelligence and command-and-control software**, and **stealth aerospace vehicles**, the system rejects both kitschy retro-steampunk ornament and generic dark-mode SaaS glow. Every layout, emblem, rule, and table should feel as permanent as cast bronze and Indiana limestone at Rockefeller Center or Hoover Dam, and as disciplined as an Apollo Operations Handbook lying open on a Houston Mission Control console.
-
-### Dual Era Pillars
-
-- **1960s NASA Flight-Manual & Telemetry Grammar:** Stark black-and-white Saturn V roll-calibration blocks, ruled engineering specification tables, trajectory reticles, tabular telemetry figures, cotton-rag manual stock, and high-visibility International Vermilion gantry signal accents.
-- **1930s American Art Deco Civic Monumentality:** Stepped ziggurat framing rules, Chrysler stainless-steel sunburst geometry, Hoover Dam winged bronze pylons and celestial star-chart coordinates, symmetric verticality, and condensed architectural display lettering.
+Rather than presenting a busy SaaS interface of widgets, cards, and toggles, Sovereign Monolith behaves like an architectural monument and a bound luxury monograph. Full-bleed chiaroscuro spreads, sculpted multi-layered cast-bronze heraldry, colossal condensed typography, and precision telemetry trajectories command undivided authority across **Autonomous Systems**, **Defense Intelligence & C2**, and **Stealth Aerospace**.
 
 ## Colors
 
-The system operates across two authentic material modes: **Limestone Flight Manual** (light mode, primary specification and stationery surface) and **Obsidian Telemetry** (dark mode, command console and cast-brass medallion surface).
+Chromatic discipline follows an **80 / 12 / 5 / 3** ratio anchored in radar-absorbent Obsidian, Bone Limestone, Cast Architectural Bronze, and surgical International Vermilion vectors.
 
-### Limestone Flight Manual Palette (Light)
-
-- **Indiana Limestone (`#F4F1EA`) & Vellum Bond (`#FAF8F4`):** Primary canvas and elevated dossier sheets inspired by quarried civic stone and unbleached 1968 NASA cotton technical paper.
-- **Saturn Roll Black (`#111317`):** Primary ink and structural calibration block fill, delivering `16.8:1` contrast against Limestone.
-- **Drafting Slate (`#434852`) & Graphite Hairline (`#6E737D`):** Secondary prose annotations, ruled cell borders, and coordinate ticks.
-- **International Vermilion (`#B83216`):** Primary operational accent drawn from Launch Complex 39 umbilical towers and Mercury/Apollo recovery markings (`5.68:1` contrast with Vellum text; `5.34:1` against Limestone).
-- **Cast Architectural Bronze (`#785822`):** Secondary civic metal accent referencing Rockefeller Center and Hoover Dam cast-bronze reliefs (`5.99:1` contrast with Vellum).
-- **Orbital Cobalt (`#1B3B5A`):** Tertiary NASA vector ink used for flight-plan annotations and naval/orbital domain markers.
-
-### Obsidian Telemetry Palette (Dark)
-
-- **Stealth Obsidian (`#0C0F14`) & Console Slate (`#171D28`):** Low-observable carbon airframe skin and Houston MOCR console housings.
-- **Phosphor Vellum (`#ECE8DF`) & Nirosta Stainless (`#C9CFD6`):** Crisp primary readout ink and Chrysler-inspired brushed alloy rules.
-- **Gilded Brass (`#D4AC63`):** High-contrast architectural metal reserved for emblems, seals, and stepped header rules on dark surfaces (`8.39:1` contrast on Obsidian).
-- **Gantry Signal Vermilion (`#E85535`) & CRT Vector Cyan (`#6DB3D8`):** High-luminance alert vector and orbital ground-track plotting stroke.
+- **Obsidian Void (`#060709`) & Hematite Plinth (`#0B0E13`, `#10141C`):** Matte radar-absorbent airframe skin, polished black granite skyscraper bases, and orbital night sky.
+- **Cast Architectural Bronze (`#C5A059`) & Burnished 24k Brass (`#E2C381`):** Primary sovereign metal reserved for multi-layered heraldic crests, stepped ziggurat borders, foil-edged calling cards, and monumental numerals (`8.2:1` and `11.8:1` contrast against Obsidian).
+- **Bone White / Indiana Limestone (`#F2EFE9`) & Alabaster (`#FAF8F4`):** Primary monograph display ink on dark spreads (`17.6:1` contrast) and uncoated 100% cotton rag stationery stock on light print artifacts.
+- **Deep Patina Bronze (`#7A5C22`):** Engraved bronze metadata and seal impressions on `#F2EFE9` Bone White paper (`5.4:1` WCAG AA contrast).
+- **International Vermilion (`#D9381E` / `#EF4A2E`):** Used exclusively for `S-66-6048` primary orbital vectors, classification stamps, and high-priority mission markers.
 
 ## Typography
 
-Typography pairs tall, architectural Art Deco display geometry with neutral neo-grotesque technical prose and selectric-grade tabular telemetry.
-
-- **Monument & Section Display (`Barlow Condensed`, Bold/SemiBold):** Captures both carved limestone lintel inscriptions and vertical `U S A` airframe block lettering on Saturn boosters. Set tight in line height (`0.95` to `1.18`) with deliberate architectural tracking (`0.02em` to `0.04em`).
-- **Technical Manual Prose (`IBM Plex Sans`, Regular/SemiBold):** Engineered for extended legibility in dense operational briefs, capability matrices, and executive correspondence. Maintain `font-variant-numeric: tabular-nums` across numeric callouts and keep prose measure at or below `65ch`.
-- **Mission Telemetry & Spec Tables (`IBM Plex Mono`, Medium):** Reserved for coordinate readouts, document control numbers, token hex values, tolerance tables, and vehicle serial stencils.
+- **Colossal Condensed Art Deco Display (`Antonio`, 700 Bold, `clamp(4.5rem, 11vw, 9.5rem)`):** Soaring vertical stature inspired by 30 Rockefeller Plaza stone piers and Saturn V vertical airframe block markings. Always uppercase with tight `0.88` to `0.96` leading and `+0.05em` to `+0.06em` architectural tracking.
+- **Geometric Commemorative Capitals (`Jost`, 600/700, `+0.14em` to `+0.22em` tracking):** Pure Paul Renner *Futura*-lineage geometry with razor-sharp apexes and circular bowls for airframe titles, engraved bronze plaques, and sovereign lockups.
+- **Monograph Grotesque (`IBM Plex Sans`, 400/500):** Crisp editorial prose constrained to `60ch` for effortless legibility.
+- **Draftsman Telemetry (`IBM Plex Mono`, 500/600, `tabular-nums`):** Reserved for `MSC Form 29` ruled specification cells, geodetic coordinates, orbital burn parameters, and classification headers.
 
 ## Layout
 
-Layouts combine **Apollo technical manual rule-grids** with **Art Deco stepped symmetry**.
-
-- **8px Base Module with 1px Structural Hairlines:** Major architectural divisions use visible `1px` solid rules (`outline-variant`) rather than floating drop-shadow cards.
-- **Stepped Corner & Double-Rule Framing:** Primary stages, dossier covers, and letterhead headers employ stepped architectural corners or parallel double hairlines (`3px` separation) inspired by 1930s civic plaques and MIL-STD title blocks.
-- **Container Rhythm:** Desktop workspaces span up to `1360px` (`container-max`) with `24px` gutters, pairing full-width monumental stages with asymmetric specification splits and structured tabular matrices.
+- **Full-Bleed Editorial Spreads:** Every chapter occupies its own commanding horizontal and vertical stage (`min-height: 92vh` to `100dvh`) separated by full-bleed `1px` load-bearing gunmetal hairlines (`#1E2530`) and Saturn V photogrammetric roll-calibration strips (`4 : 1 : 2 : 1 : 8` black-and-bone proportions).
+- **Bilateral Monumental Symmetry & Asymmetric Monograph Plates:** Hero monuments and sovereign heraldic crests lock onto a strict central spire axis, alternating with asymmetric Pentagram-grade photographic and typographic spreads with generous architectural negative space (`64px` to `144px` vertical breathing room).
 
 ## Elevation & Depth
 
-Hierarchy is established through **material contrast, stepped framing, and crisp hairlines** rather than blurred glass or diffuse SaaS drop shadows.
-
-- **Level 0 (Quarry Base):** `surface` (`#F4F1EA`) or `obsidian-surface` (`#0C0F14`).
-- **Level 1 (Drafting Sheet / Console Bay):** `surface-bright` (`#FAF8F4`) or `obsidian-container` (`#171D28`) bounded by a `1px` solid structural border.
-- **Level 2 (Print Collateral & Physical Artifacts):** Executive stationery, calling cards, and briefing dossiers sit on a recessed architectural stage with crisp edge borders and restrained physical paper grounding so sheet proportions read unmistakably at true scale.
+- **Chiaroscuro Light & Planar Relief:** Blur-heavy SaaS drop shadows and frosted glassmorphism are prohibited. Depth arises from silver-gelatin chiaroscuro photography, stepped double-rule bronze keylines, recessed gunmetal plinths, and crisp hard-edged physical paper shadows on print artifacts.
 
 ## Shapes
 
-The shape vocabulary is **machined, rectilinear, and radial-geometric**.
-
-- **Zero-Radius Precision (`0px` to `2px`):** Buttons, segmented switches, data tables, and dossier containers use square `0px` (`rounded.none`) or micro-chamfered `2px` (`rounded.sm`) corners. Pill buttons and `16px+` rounded cards are strictly prohibited.
-- **Stepped Ziggurat Motifs & 45-Degree Facets:** Architectural setbacks (stepped `4px` corner notches) and low-observable stealth planform angles (`30deg`, `45deg`, `60deg`) echo both Art Deco skyscrapers and faceted radar-scattering airframes.
-- **Concentric Orbital Geometry (`9999px`):** Pure circles and ellipses appear exclusively in celestial star charts, Apollo trajectory rings, radar reticles, and official mission seals.
+- **Orthogonal `0px` Rigor & Stepped Ziggurat Setbacks:** Zero pill shapes (`9999px`) and zero soft rounded cards. Frames use razor-sharp `90°` corners or multi-tiered Art Deco stepped ziggurat setbacks (`6px` architectural corner notches), while circles appear solely in celestial star-maps, orbital reticles, and sovereign seals.
 
 ## Components
 
-- **Primary & Monolith Action Controls:** Square `44px`-tall rectilinear controls in International Vermilion (`button-primary`) or Saturn Roll Black (`button-monolith`) with crisp uppercase or sentence-case technical labels and explicit hover color transitions.
-- **Segmented Mode & Identity Selectors:** Connected ruled control bars sharing a `1px` outer frame where the active segment displays both high-contrast fill and a `3px` Vermilion or Gilded Brass structural indicator bar (satisfying WCAG 1.4.1 without relying on color alone).
-- **Apollo Specification Tables:** Semantic `<table>` matrices with sticky column headers, `IBM Plex Mono` parameter keys, Saturn roll-block calibration bars, and container-responsive mobile adaptation.
-- **Emblem & Vector Plates:** Custom geometric vector marks constructed on explicit coordinate grids across four mandatory lockups: Primary Emblem, Horizontal Lockup, Vehicle/Airframe Stencil, and Circular Mission Seal.
-- **Stationery & Briefing Collateral:** True-aspect physical artifacts including US Letter (`8.5 x 11 in`) Executive Letterhead, `3.5 x 2 in` Calling Cards (recto/verso), and Technical Program Dossier Covers with authentic NASA-style document control blocks.
+- **Heroic Identity Monograph Chapters:** Full-width chapters presenting each candidate prime (**VANGUARD**, **COLUMBIA**, **HYPERION**) with a sculptural multi-layered cast-bronze SVG crest, airframe hull stencil, circular sovereign medallion, and technical capability specification block.
+- **NASA `S-66-6048` Orbital & C2 Trajectory Plate:** Full-width mathematical vector diagram pairing solid International Vermilion active flight paths, dashed contingency trajectories, and orthogonal leader callouts.
+- **Tactile & Live Sovereign Collateral:** Studio photography of 600gsm brass-edged obsidian calling cards and blind-debossed dossiers paired alongside razor-sharp, live-rendered US Letter (`8.5 x 11 in`) correspondence, obverse/reverse calling plates (`3.5 x 2.0 in`), and `MSC Form 29` classified briefing covers.
 
 ## Do's and Don'ts
 
-- **Do** anchor surfaces in authentic civic and aerospace materials: Indiana limestone, cotton vellum, lithographic carbon black, cast bronze, brushed stainless steel, and International Vermilion.
-- **Don't** introduce steampunk gears, brass rivets, distressed grunge textures, sepia filters, or Victorian filigree.
-- **Do** construct every emblem, reticle, and seal from razor-sharp geometric primitives: stepped ziggurats, sunburst rays, delta wings, orbital ellipses, and Saturn V roll-calibration blocks.
-- **Don't** use generic rounded SaaS cards, neon purple/blue glow gradients, backdrop-blur glassmorphism, or stock icon-library logos.
-- **Do** verify WCAG AA contrast (`4.5:1` minimum for body and UI text, `3:1` for non-text boundaries and active state indicators) across both Limestone light and Obsidian dark modes.
-- **Don't** rely on color alone to indicate active tabs or selected states; always pair color shifts with a structural underline, stepped notch, or geometric marker.
+- **Do** treat every viewport like a museum plate in an architectural monograph: colossal display scale, sculptural multi-tiered SVG heraldry, and deep radar-absorbent Obsidian space.
+- **Don't** clutter screens with SaaS tab bars, checkbox toolbars, 3-column comparison widget cages, or wireframe 2-line icons.
+- **Do** articulate SVG crests with parallel fluted eagle feathers (`30°` and `45°` sweep), stepped Chrysler sunburst arches, fluted central spires, and Saturn V photogrammetric calibration bars.
+- **Don't** use Gatsby party filigree, steampunk gears, faux coffee-stained paper, or neon cyberpunk glows.

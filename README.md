@@ -1,19 +1,18 @@
 # defenseco
 
-Aerospace & defense brand identity (`Civic Astronautics`: 1960s NASA x Iconic American Art Deco), `DESIGN.md` design system, stationery collateral, and Interactive Brand Identity Studio.
+Sovereign aerospace & defense brand monograph (`Sovereign Monolith`: 1960s NASA Night Launch x Iconic American Art Deco), canonical `DESIGN.md` design system, sculptural vector heraldry, and physical stationery & briefing suite.
 
-## Design System & Brand Identity Studio
+## Sovereign Monolith (V2 Monograph)
 
-- **Root `DESIGN.md`**: Normative design tokens (45 colors, 11 typography scales, 5 rounding tokens, 13 spacing tokens, 14 components) uniting 1960s Apollo flight-manual precision with 1930s American Art Deco architectural monumentality.
-- **Three Candidate Sovereign Identities**:
-  1. **Altair Aeronautics (`ALTAIR`)**: Stealth aerospace & high-Mach autonomous airframes
-  2. **Meridian Defense (`MERIDIAN`)**: Battlespace intelligence, C2 software & swarm orchestration
-  3. **Talos Industries (`TALOS`)**: Autonomous robotics, scaled production & sovereign deterrence
-- **Interactive Brand Identity Studio** (`Vite + React + TypeScript + Tailwind v4`):
-  - Era synthesis & dual surface modes (`Limestone Flight Manual` light and `Obsidian Telemetry` dark)
-  - 12 custom mathematical geometric SVG marks (Primary Emblem, Horizontal Lockup, Airframe/Hull Stencil, Circular Mission Seal across all 3 candidates) with optional Apollo reticle construction grid
-  - Interactive click-to-copy material swatches, contrast specs, and Apollo typography tables
-  - True-proportion US Letter (`8.5 x 11 in`) Executive Letterhead, `3.5 x 2.0 in` Calling Cards (recto/verso), and Program Technical Briefing Dossier Cover switching live across all 3 candidate names
+- **Root `DESIGN.md` (`Sovereign Monolith`)**: Matte radar-absorbent Obsidian (`#060709`), Cast Architectural Bronze & 24k Brass (`#C5A059` / `#E2C381`), Bone Limestone (`#F2EFE9`), and surgical International Vermilion (`#D9381E`) telemetry vectors (`npm run design:lint`: 0 errors, 0 warnings).
+- **Three Full-Scale Sovereign Defense Titan Chapters**:
+  1. **VANGUARD (`Vanguard Astronautics Corporation`)**: 7-tier Chrysler Nirosta sunburst crown, 14-feather Federal Moderne spread eagle, fluted orbital ascent spire, and Saturn V photogrammetric plinth.
+  2. **COLUMBIA (`Columbia Sovereign Systems Inc.`)**: Hoover Dam *Winged Figures of the Republic* soaring vertical 9-feather bronze wings, Rockefeller ziggurat spire, and `S-66-6048` orbital star-map core.
+  3. **HYPERION (`Hyperion Heavy Industries Corp.`)**: Stepped octagonal titanium vault bezel, 13-rib fluted stealth lambda-delta monolith, and International Vermilion shockwave chevron.
+- **Full-Bleed Editorial Monograph & Collateral**:
+  - Art-directed chiaroscuro photography (`public/images/monolith-*.jpg`): night rollout gantry under xenon searchlights, Hoover star-chamber monolith, macro cast-bronze builder plaque, and 600gsm brass-edged obsidian flat-lay.
+  - `NASA S-66-6048` multi-domain orbital trajectory schematic & three-tier airframe typography (`Antonio`, `Jost`, `IBM Plex Sans` & `IBM Plex Mono`).
+  - Live print-proportioned US Letter (`8.5 x 11 in`) Bone Cotton Directive, `350gsm` Obsidian Buckram Flight Dossier with Saturn V stage-band spine stripes, and `600gsm` 24k brass-edged Calling Cards (`3.5 x 2.0 in`).
 
 ## Commands
 
@@ -21,6 +20,6 @@ Aerospace & defense brand identity (`Civic Astronautics`: 1960s NASA x Iconic Am
 npm install
 npm run design:lint           # Validate root DESIGN.md (0 errors, 0 warnings)
 npm run design:export:css     # Export DESIGN.md tokens to src/styles/design-tokens.css
-npm run dev                   # Run Interactive Brand Identity Studio locally
+npm run dev                   # Run Sovereign Monolith monograph locally
 npm run build                 # Typecheck and build production bundle
 ```
