@@ -1,0 +1,16 @@
+{
+  "name": "defenseco",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aerospace & defense brand identity, DESIGN.md system, stationery, and flagship web presence",
+  "scripts": {
+    "design:lint": "designmd lint DESIGN.md",
+    "design:lint:example": "designmd lint docs/examples/atmospheric-glass-DESIGN.md",
+    "design:export:css": "designmd export --format css-tailwind DESIGN.md",
+    "design:export:dtcg": "designmd export --format dtcg DESIGN.md",
+    "design:spec": "designmd spec"
+  },
+  "devDependencies": {
+    "@google/design.md": "^0.4.0"
+  }
+}
