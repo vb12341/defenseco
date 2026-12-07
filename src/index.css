@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "./styles/design-tokens.css";
+
+:root {
+  color-scheme: dark;
+  --obsidian: #060709;
+  --hematite: #0b0e13;
+  --plinth: #10141c;
+  --gunmetal: #1e2530;
+  --slate: #5a6472;
+  --silver: #9ba3ae;
+  --bone: #f2efe9;
+  --alabaster: #faf8f4;
+  --limestone-rule: #cfc9bc;
+  --bronze: #c5a059;
+  --brass: #e2c381;
+  --bronze-deep: #7a5c22;
+  --vermilion: #d9381e;
+  --nominal: #3ca885;
+
+  accent-color: var(--bronze);
+  scrollbar-color: #323b4a #060709;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--obsidian);
+  color: var(--bone);
+  font-family: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--obsidian);
+  color: var(--bone);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--bronze);
+  color: var(--obsidian);
+}
+
+/* Three-tier monograph typography */
+.font-colossal {
+  font-family: "Antonio", sans-serif;
+  text-transform: uppercase;
+}
+
+.font-futura {
+  font-family: "Jost", sans-serif;
+  text-transform: uppercase;
+}
+
+.font-editorial {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+.font-telemetry {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Component-pinned Bone White archival cotton sheet */
+.paper-limestone-sheet {
+  color-scheme: only light;
+  background-color: #f2efe9;
+  color: #060709;
+  accent-color: #7a5c22;
+}
+
+/* Subtle architectural vertical fluting texture */
+.fluted-obsidian-bg {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(197, 160, 89, 0.03) 0px,
+    rgba(197, 160, 89, 0.03) 1px,
+    transparent 1px,
+    transparent 24px
+  );
+}
+
+/* Fine engineering plotting reticle */
+.orbital-reticle-bg {
+  background-color: #080a0e;
+  background-image:
+    linear-gradient(to right, rgba(197, 160, 89, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.065) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Stepped Art Deco ziggurat corner frame via SVG/border */
+.ziggurat-plinth {
+  position: relative;
+  border: 1px solid rgba(197, 160, 89, 0.36);
+  background-color: #090c11;
+}
+
+.ziggurat-plinth::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(197, 160, 89, 0.16);
+  pointer-events: none;
+}
+
+/* Saturn V Photogrammetric Roll-Pattern Bar (4 : 1 : 2 : 1 : 8) */
+.saturn-roll-strip {
+  display: grid;
+  grid-template-columns: 4fr 1fr 2fr 1fr 8fr 1fr 3fr;
+  height: 8px;
+  width: 100%;
+  border-top: 1px solid #1e2530;
+  border-bottom: 1px solid #1e2530;
+}
