@@ -1,0 +1,1573 @@
+:root {
+  /* APOLLO MODERNE Canonical Tokens (synced with DESIGN.md) */
+  --am-titanium: #f7f7f5;
+  --am-albedo: #ffffff;
+  --am-vellum: #f1efea;
+  --am-steel-surface: #e4e7eb;
+  --am-nirosta-bright: #c8cfd6;
+  --am-nirosta: #8e96a0;
+  --am-gunmetal: #434a54;
+  --am-inconel: #0a0b0d;
+  --am-cobalt: #14365d;
+  --am-vermilion: #e0351b;
+  --am-vermilion-deep: #b8250e;
+
+  /* Strict 2-Font Architecture */
+  --font-display: 'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /*Strict 3-Size Body Scale (Hero H1 & Giant Poster Wordmarks Exempt) */
+  --text-heading: clamp(2rem, 1.35rem + 2.4vw, 3.25rem);
+  --text-subhead: clamp(1.25rem, 1.1rem + 0.65vw, 1.625rem);
+  --text-body: 1.0625rem;
+  --text-telemetry: 0.8125rem;
+
+  --ease-mechanical: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--am-titanium);
+  color: var(--am-inconel);
+  font-family: var(--font-display);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background-color: var(--am-titanium);
+  color: var(--am-inconel);
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+p {
+  margin-block: 0 1.25rem;
+  font-size: var(--text-body);
+  line-height: 1.62;
+  max-inline-size: 60ch;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   MASTHEAD (Borderless at y=0 over Hero, Crisp Titanium Separation on Scroll)
+   ========================================================================== */
+
+.masthead {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: 40;
+  display: flex;
+  align-items: safe center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1rem;
+  padding-inline: clamp(1.25rem, 3vw, 3rem);
+  padding-inline-start: calc(76px + clamp(1.25rem, 2.5vw, 2.5rem));
+  color: var(--am-titanium);
+  background-color: transparent;
+  border-block-end: 1px solid transparent;
+  transition:
+    background-color 180ms var(--ease-mechanical),
+    color 180ms var(--ease-mechanical),
+    border-color 180ms var(--ease-mechanical);
+}
+
+.masthead.is-scrolled {
+  background-color: rgba(247, 247, 245, 0.96);
+  color: var(--am-inconel);
+  border-block-end-color: var(--am-inconel);
+  backdrop-filter: blur(8px);
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.masthead-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.masthead-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.masthead-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  opacity: 0.9;
+  border-block-end: 2px solid transparent;
+  padding-block: 0.2rem;
+  transition:
+    opacity 160ms var(--ease-mechanical),
+    border-color 160ms var(--ease-mechanical);
+}
+
+.masthead-nav a:hover,
+.masthead-nav a:focus-visible {
+  opacity: 1;
+  border-block-end-color: var(--am-vermilion);
+}
+
+/* ==========================================================================
+   SPREAD I: FULL-BLEED KODACHROME HERO POSTER + SATURN V PILASTER
+   ========================================================================== */
+
+.hero-poster {
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  min-block-size: 100dvh;
+  background-color: var(--am-cobalt);
+}
+
+.hero-saturn-pilaster {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--am-titanium);
+  border-inline-end: 2px solid var(--am-inconel);
+  z-index: 2;
+}
+
+.pilaster-roll-top,
+.pilaster-roll-bottom {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-block {
+  display: block;
+  inline-size: 100%;
+  block-size: 36px;
+}
+
+.p-block.tall {
+  block-size: 64px;
+}
+
+.p-block.dark {
+  background-color: var(--am-inconel);
+}
+
+.p-block.light {
+  background-color: var(--am-titanium);
+}
+
+.p-block.vermilion {
+  background-color: var(--am-vermilion);
+  block-size: 18px;
+}
+
+.pilaster-usa {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--am-vermilion);
+}
+
+.hero-visual-stage {
+  position: relative;
+  min-block-size: 100dvh;
+  overflow: clip;
+}
+
+.hero-kodachrome-img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 72%;
+}
+
+/* Clean optical sky clearing in upper cobalt zone so poster type hits >11:1 contrast */
+.hero-sky-clearing {
+  position: relative;
+  z-index: 2;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-block-start: clamp(5.75rem, 10vh, 7.5rem);
+  padding-block-end: 3rem;
+  padding-inline: clamp(1.5rem, 4vw, 4.5rem);
+  background: linear-gradient(
+    180deg,
+    rgba(12, 34, 61, 0.84) 0%,
+    rgba(20, 54, 93, 0.62) 34%,
+    rgba(20, 54, 93, 0) 60%
+  );
+}
+
+.hero-copy-frame {
+  max-inline-size: 74rem;
+  color: var(--am-titanium);
+}
+
+.hero-display-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 7.8vw, 7.75rem);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-wrap: initial;
+}
+
+.hero-vermilion-vector {
+  inline-size: clamp(8rem, 22vw, 18rem);
+  block-size: 5px;
+  background-color: var(--am-vermilion);
+  margin-block: 1.125rem 1.25rem;
+}
+
+.hero-thesis {
+  font-size: clamp(1.0625rem, 1rem + 0.45vw, 1.3125rem);
+  line-height: 1.48;
+  color: #f7f7f5;
+  max-inline-size: 50ch;
+  margin-block-end: 1.5rem;
+}
+
+.hero-primary-cta {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  padding-block: 0.85rem;
+  padding-inline: 1.75rem;
+  background-color: var(--am-titanium);
+  color: var(--am-inconel);
+  border: 2px solid var(--am-titanium);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  transition:
+    background-color 160ms var(--ease-mechanical),
+    color 160ms var(--ease-mechanical),
+    border-color 160ms var(--ease-mechanical);
+}
+
+.hero-primary-cta:hover,
+.hero-primary-cta:focus-visible {
+  background-color: var(--am-vermilion);
+  border-color: var(--am-vermilion);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   SATURN V PHOTOGRAMMETRIC ROLL-PATTERN DIVIDERS
+   ========================================================================== */
+
+.saturn-roll-divider {
+  display: flex;
+  inline-size: 100%;
+  block-size: 16px;
+  border-block: 2px solid var(--am-inconel);
+  background-color: var(--am-titanium);
+}
+
+.roll-seg {
+  display: block;
+  block-size: 100%;
+}
+
+.seg-dark {
+  background-color: var(--am-inconel);
+}
+
+.seg-light {
+  background-color: var(--am-titanium);
+}
+
+.seg-vermilion {
+  background-color: var(--am-vermilion);
+}
+
+.flex-1 {
+  flex: 1;
+}
+.flex-2 {
+  flex: 2;
+}
+.flex-3 {
+  flex: 3;
+}
+.flex-4 {
+  flex: 4;
+}
+.flex-5 {
+  flex: 5;
+}
+.flex-8 {
+  flex: 8;
+}
+
+/* ==========================================================================
+   SHARED SPREAD & TYPOGRAPHY PRIMITIVES
+   ========================================================================== */
+
+.spread {
+  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.spread-titanium {
+  background-color: var(--am-titanium);
+  color: var(--am-inconel);
+}
+
+.spread-steel-drafting {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #dde1e6 0%, #cfd5dc 100%);
+  color: var(--am-inconel);
+}
+
+.spread-inconel {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+}
+
+.spread-container {
+  max-inline-size: 88rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+}
+
+.poster-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  margin-block-end: 1.25rem;
+  max-inline-size: 24ch;
+}
+
+.section-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  margin-block-end: 0.875rem;
+}
+
+/* ==========================================================================
+   SPREAD II: SYNTHESIS & TRAJECTORY POSTER + LACQUER SLABS
+   ========================================================================== */
+
+.synthesis-lead-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: start;
+}
+
+.trajectory-poster {
+  margin: 2rem 0 0;
+  background-color: var(--am-albedo);
+  border: 2px solid var(--am-inconel);
+}
+
+.trajectory-header-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-block-end: 1.5px solid var(--am-inconel);
+}
+
+.trajectory-header-grid > div {
+  padding: 0.625rem 0.875rem;
+  border-inline-end: 1px solid var(--am-inconel);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.trajectory-header-grid > div:last-child {
+  border-inline-end: 0;
+}
+
+.vermilion-cell {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+}
+
+.mono-cell-key {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--am-gunmetal);
+}
+
+.vermilion-cell .mono-cell-key {
+  color: var(--am-nirosta-bright);
+}
+
+.mono-cell-val {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.trajectory-svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.synthesis-booster-plate {
+  margin: 0;
+  border: 2px solid var(--am-inconel);
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+}
+
+.synthesis-booster-plate img {
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.plate-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 0.875rem 1.125rem;
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  letter-spacing: 0.04em;
+}
+
+/* Lacquer & Alloy Standard Slabs */
+.lacquer-standard-block {
+  margin-block-start: clamp(3.5rem, 6vw, 5.5rem);
+  padding-block-start: 2.5rem;
+  border-block-start: 2px solid var(--am-inconel);
+}
+
+.lacquer-slabs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border: 2px solid var(--am-inconel);
+  margin-block-start: 1.5rem;
+}
+
+.lacquer-slab {
+  min-block-size: 19rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-inline-end: 1.5px solid var(--am-inconel);
+}
+
+.lacquer-slab:last-child {
+  border-inline-end: 0;
+}
+
+.lacquer-hex {
+  font-family: var(--font-mono);
+  font-size: var(--text-subhead);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.lacquer-slab-Spec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lacquer-slab-Spec.has-solid-plate {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+  padding: 0.875rem;
+  margin: -0.5rem;
+}
+
+.lacquer-name {
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.lacquer-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  opacity: 0.88;
+}
+
+.lacquer-role {
+  font-size: var(--text-body);
+  line-height: 1.45;
+  margin: 0.25rem 0 0;
+}
+
+/* ==========================================================================
+   SPREAD III: THREE FULL-BLEED IDENTITY POSTER PLATES
+   ========================================================================== */
+
+.identity-poster-plate {
+  padding-block: clamp(4.5rem, 8vw, 7rem);
+  border-block-end: 2px solid var(--am-inconel);
+}
+
+.identity-poster-plate:last-child {
+  border-block-end: 0;
+}
+
+.polarity-titanium {
+  background-color: var(--am-titanium);
+  color: var(--am-inconel);
+}
+
+.polarity-cobalt {
+  background-color: var(--am-cobalt);
+  color: var(--am-titanium);
+}
+
+.polarity-inconel {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+}
+
+.identity-wordmark-banner {
+  display: grid;
+  grid-template-columns: minmax(2rem, 1fr) auto minmax(2rem, 1fr);
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  margin-block-end: clamp(2.5rem, 4.5vw, 4rem);
+}
+
+.giant-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.22em;
+  padding-inline-start: 0.22em;
+  text-align: center;
+}
+
+.loewy-speed-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.loewy-speed-lines span {
+  display: block;
+  block-size: 2px;
+  background-color: currentColor;
+  opacity: 0.45;
+}
+
+.loewy-speed-lines span.vermilion-line {
+  block-size: 4px;
+  background-color: var(--am-vermilion);
+  opacity: 1;
+}
+
+.identity-showcase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: center;
+}
+
+.identity-crest-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid currentColor;
+}
+
+.crest-hero-box {
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  border-inline-end: 1.5px solid currentColor;
+  aspect-ratio: 1 / 1;
+}
+
+.blueprint-frame {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  aspect-ratio: 1 / 1;
+}
+
+.blueprint-frame svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.identity-poster-headline {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-block-end: 1.25rem;
+}
+
+.identity-telemetry-table {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 1.75rem 0 2rem;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-start: 1.5px solid currentColor;
+}
+
+.identity-telemetry-table > div {
+  padding: 0.85rem 1rem;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+}
+
+.identity-telemetry-table dt {
+  font-size: var(--text-telemetry);
+  opacity: 0.78;
+  margin-block-end: 0.25rem;
+}
+
+.identity-telemetry-table dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.poster-action-btn {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 3rem;
+  padding-block: 0.85rem;
+  padding-inline: 1.65rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  border: 2px solid currentColor;
+  background-color: transparent;
+  color: inherit;
+  transition:
+    background-color 160ms var(--ease-mechanical),
+    color 160ms var(--ease-mechanical),
+    border-color 160ms var(--ease-mechanical);
+}
+
+.poster-action-btn:hover,
+.poster-action-btn:focus-visible {
+  background-color: var(--am-vermilion-deep);
+  border-color: var(--am-vermilion-deep);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   CONNECTED SEGMENTED IDENTITY SWITCH (Zero Button Walls)
+   ========================================================================== */
+
+.spread-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-block-end: 2.5rem;
+}
+
+.spread-header-copy p {
+  margin-block-end: 0;
+}
+
+.segmented-switch {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(7.25rem, 1fr));
+  border: 2px solid var(--am-inconel);
+  background-color: var(--am-albedo);
+}
+
+.segmented-option {
+  appearance: none;
+  border: 0;
+  border-inline-end: 1.5px solid var(--am-inconel);
+  background-color: transparent;
+  color: var(--am-inconel);
+  min-block-size: 2.875rem;
+  padding-inline: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease-mechanical),
+    color 150ms var(--ease-mechanical);
+}
+
+.segmented-option:last-child {
+  border-inline-end: 0;
+}
+
+.segmented-option:hover {
+  background-color: var(--am-steel-surface);
+}
+
+.segmented-option.is-active {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+  box-shadow: inset 0 -4px 0 var(--am-vermilion);
+}
+
+/* ==========================================================================
+   SPREAD IV: AIRFRAME LIVERIES & BRUSHED NIROSTA HULL PLATES
+   ========================================================================== */
+
+.livery-hangar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(280px, 0.85fr);
+  gap: 1.75rem;
+  margin-block-end: clamp(3rem, 5vw, 4.5rem);
+}
+
+.livery-elevation-frame {
+  margin: 0;
+  background-color: var(--am-albedo);
+  border: 2px solid var(--am-inconel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.livery-spec-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1.125rem;
+  border-block-end: 1.5px solid var(--am-inconel);
+  background-color: var(--am-titanium);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+}
+
+.vermilion-text {
+  color: var(--am-vermilion-deep);
+}
+
+.livery-svg {
+  inline-size: 100%;
+  block-size: auto;
+  padding: 0.75rem;
+}
+
+.hull-hardware-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.hull-macro-plate {
+  margin: 0;
+  border: 2px solid var(--am-inconel);
+  background-color: var(--am-inconel);
+}
+
+.hull-macro-plate img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.hull-plaques-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-block-start: 1.25rem;
+}
+
+/* Machined Brushed Nirosta Stainless-Steel Hull Plaque */
+.nirosta-hull-plate {
+  position: relative;
+  inline-size: 100%;
+  padding: 1.125rem 1.375rem;
+  text-align: start;
+  cursor: pointer;
+  color: var(--am-inconel);
+  border: 2px solid var(--am-inconel);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.35) 0px,
+      rgba(255, 255, 255, 0.35) 1px,
+      rgba(142, 150, 160, 0.14) 1px,
+      rgba(142, 150, 160, 0.14) 3px
+    ),
+    linear-gradient(135deg, #e7eaee 0%, #c6cdd5 48%, #dfe3e8 100%);
+  transition:
+    transform 160ms var(--ease-mechanical),
+    border-color 160ms var(--ease-mechanical);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nirosta-hull-plate:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.nirosta-hull-plate.is-selected {
+  border-color: var(--am-vermilion-deep);
+  box-shadow: inset 6px 0 0 var(--am-vermilion);
+}
+
+.rivet {
+  position: absolute;
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff 0%, #7a828c 75%, #0a0b0d 100%);
+  border: 1px solid var(--am-inconel);
+}
+
+.rivet-tl {
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+}
+.rivet-tr {
+  inset-block-start: 8px;
+  inset-inline-end: 8px;
+}
+.rivet-bl {
+  inset-block-end: 8px;
+  inset-inline-start: 8px;
+}
+.rivet-br {
+  inset-block-end: 8px;
+  inset-inline-end: 8px;
+}
+
+.hull-plate-inner {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 1.125rem;
+  align-items: center;
+  padding-inline: 0.375rem;
+}
+
+.hull-plate-data {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-inline-size: 0;
+}
+
+.hull-plate-top-row,
+.hull-plate-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: #2c323a;
+  font-variant-numeric: tabular-nums;
+}
+
+.hull-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.1;
+}
+
+.hull-legal {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 500;
+}
+
+.hull-serial {
+  color: var(--am-vermilion-deep);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SPREAD V: APOLLO FLIGHT MANUAL & COTTON VELLUM STATIONERY SUITE
+   ========================================================================== */
+
+.manual-flatlay-banner {
+  margin: 0 0 2.75rem;
+  border: 2px solid var(--am-inconel);
+  background-color: var(--am-inconel);
+}
+
+.manual-flatlay-banner img {
+  inline-size: 100%;
+  max-block-size: 28rem;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.collateral-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
+  align-items: start;
+}
+
+/* 1. US Letter Cotton Vellum Letterhead */
+.vellum-letterhead {
+  background-color: #faf8f3;
+  color: var(--am-inconel);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border: 1.5px solid var(--am-inconel);
+  box-shadow: 10px 10px 0 rgba(10, 11, 13, 0.16);
+}
+
+.letterhead-ziggurat-frame {
+  border: 2px solid var(--am-inconel);
+  min-block-size: 42rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.letterhead-msc-header {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.75fr;
+  border-block-end: 2px solid var(--am-inconel);
+}
+
+.letterhead-msc-header > div {
+  padding: 0.875rem 1rem;
+  border-inline-end: 1px solid var(--am-inconel);
+}
+
+.letterhead-msc-header > div:last-child {
+  border-inline-end: 0;
+}
+
+.lh-brand-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.lh-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.lh-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1.05;
+}
+
+.lh-division,
+.lh-key,
+.lh-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  line-height: 1.35;
+}
+
+.lh-key {
+  color: var(--am-gunmetal);
+  font-weight: 600;
+}
+
+.lh-doc-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.letterhead-body {
+  position: relative;
+  flex: 1;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  overflow: clip;
+}
+
+.letterhead-watermark {
+  position: absolute;
+  inset-inline-end: 1.5rem;
+  inset-block-end: 1rem;
+  opacity: 0.045;
+  pointer-events: none;
+}
+
+.lh-directive-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding-block-end: 1.25rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid var(--am-nirosta);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.lh-subject {
+  color: var(--am-inconel);
+}
+
+.lh-signature-block {
+  margin-block-start: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: var(--text-body);
+}
+
+.lh-sig-rule {
+  inline-size: 13rem;
+  block-size: 2px;
+  background-color: var(--am-inconel);
+  margin-block-end: 0.5rem;
+}
+
+.lh-sig-org {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--am-gunmetal);
+}
+
+.letterhead-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-block-start: 1.5px solid var(--am-inconel);
+  background-color: #f2efe8;
+}
+
+.lh-roll-blocks {
+  display: inline-flex;
+  block-size: 10px;
+  border: 1px solid var(--am-inconel);
+}
+
+.rb-dark {
+  background-color: var(--am-inconel);
+}
+.rb-light {
+  background-color: #ffffff;
+}
+.rb-vermilion {
+  background-color: var(--am-vermilion);
+}
+.w-8 {
+  inline-size: 10px;
+}
+.w-14 {
+  inline-size: 18px;
+}
+.w-24 {
+  inline-size: 28px;
+}
+.w-32 {
+  inline-size: 38px;
+}
+
+.lh-footer-meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+/* 2. Apollo Mission Flight Plan Cover */
+.collateral-right-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.flight-plan-cover {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  background-color: var(--am-albedo);
+  color: var(--am-inconel);
+  border: 2px solid var(--am-inconel);
+  box-shadow: 10px 10px 0 rgba(10, 11, 13, 0.16);
+}
+
+.fp-spine-rail {
+  background-color: var(--am-inconel);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 1.5rem;
+}
+
+.spine-band {
+  display: block;
+  inline-size: 100%;
+  block-size: 18px;
+  background-color: var(--am-titanium);
+}
+
+.spine-band.vermilion {
+  background-color: var(--am-vermilion);
+}
+
+.fp-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fp-top-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  border-block-end: 1.5px solid var(--am-inconel);
+}
+
+.fp-cell {
+  padding: 0.75rem 0.875rem;
+  border-inline-end: 1px solid var(--am-inconel);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.fp-cell:last-child {
+  border-inline-end: 0;
+}
+
+.fp-stamp-cell {
+  display: grid;
+  place-items: center;
+}
+
+.vermilion-stamp {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid var(--am-vermilion-deep);
+  color: var(--am-vermilion-deep);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.fp-title-zone {
+  padding: 1.375rem 1.25rem 1rem;
+  border-block-end: 1px solid var(--am-nirosta);
+}
+
+.fp-doc-series,
+.fp-subtitle {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--am-gunmetal);
+}
+
+.fp-main-title {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-block: 0.45rem;
+}
+
+.fp-diagram-bay {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--am-titanium);
+}
+
+.fp-orbital-svg {
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.fp-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--am-cobalt);
+  color: var(--am-titanium);
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 500;
+}
+
+/* 3. Duplex Calling Cards (3.5 x 2.0 in) */
+.calling-cards-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.calling-card {
+  position: relative;
+  min-block-size: 12.25rem;
+  padding: 1.25rem;
+  border: 2px solid var(--am-inconel);
+  box-shadow: 8px 8px 0 rgba(10, 11, 13, 0.16);
+}
+
+.card-recto {
+  background-color: var(--am-inconel);
+  color: var(--am-titanium);
+  border-block-start: 5px solid var(--am-vermilion);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+
+.card-recto-wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  padding-inline-start: 0.2em;
+}
+
+.card-recto-sub {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  color: var(--am-nirosta-bright);
+}
+
+.crosshair {
+  position: absolute;
+  inline-size: 8px;
+  block-size: 8px;
+  border-color: var(--am-nirosta);
+  border-style: solid;
+}
+
+.ch-tl {
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  border-width: 1.5px 0 0 1.5px;
+}
+.ch-tr {
+  inset-block-start: 10px;
+  inset-inline-end: 10px;
+  border-width: 1.5px 1.5px 0 0;
+}
+.ch-bl {
+  inset-block-end: 10px;
+  inset-inline-start: 10px;
+  border-width: 0 0 1.5px 1.5px;
+}
+.ch-br {
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+.card-verso {
+  background-color: #faf8f3;
+  color: var(--am-inconel);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.card-verso-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1.5px solid var(--am-inconel);
+}
+
+.verso-name {
+  display: block;
+  font-size: var(--text-body);
+  font-weight: 800;
+}
+
+.verso-role,
+.verso-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.verso-callsign {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-weight: 600;
+  color: var(--am-vermilion-deep);
+}
+
+.card-verso-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.75rem;
+}
+
+/* ==========================================================================
+   SPREAD VI: TYPOGRAPHIC SPECIMEN & COLOPHON
+   ========================================================================== */
+
+.type-specimen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.spread-inconel p {
+  color: var(--am-nirosta-bright);
+}
+
+.futura-alphabet-wall {
+  margin-block-start: 2rem;
+  padding-block-start: 1.75rem;
+  border-block-start: 1.5px solid rgba(247, 247, 245, 0.24);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.45;
+}
+
+.alphabet-digits {
+  color: var(--am-vermilion);
+  margin-block-start: 0.35rem;
+}
+
+.telemetry-specimen-box {
+  border: 1.5px solid rgba(247, 247, 245, 0.35);
+  background-color: #111419;
+}
+
+.ts-row {
+  padding: 1.25rem 1.5rem;
+  border-block-end: 1px solid rgba(247, 247, 245, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ts-row:last-child {
+  border-block-end: 0;
+}
+
+.ts-label {
+  font-size: var(--text-telemetry);
+  color: var(--am-nirosta);
+}
+
+.ts-jost-sample {
+  font-family: var(--font-display);
+  font-size: var(--text-subhead);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.ts-mono-sample {
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+  font-variant-numeric: tabular-nums;
+  color: var(--am-titanium);
+}
+
+.vermilion-accent {
+  color: #ff644d;
+}
+
+.monograph-colophon {
+  margin-block-start: clamp(3.5rem, 6vw, 5rem);
+  padding-block-start: 1.75rem;
+  border-block-start: 1.5px solid rgba(247, 247, 245, 0.24);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-telemetry);
+}
+
+.colophon-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--am-titanium);
+}
+
+.colophon-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  color: var(--am-nirosta-bright);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADAPTATION (Desktop, Tablet & 390x844 Mobile)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .synthesis-lead-grid,
+  .identity-showcase-grid,
+  .livery-hangar-grid,
+  .hull-hardware-grid,
+  .collateral-stage-grid,
+  .type-specimen-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lacquer-slabs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lacquer-slab {
+    min-block-size: 14rem;
+    border-block-end: 1.5px solid var(--am-inconel);
+  }
+}
+
+@media (max-width: 760px) {
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding-block: 0.75rem;
+    padding-inline: 1.25rem;
+  }
+
+  .masthead-nav {
+    gap: 0.5rem 1rem;
+  }
+
+  .hero-sky-clearing {
+    padding-block-start: 7.25rem;
+  }
+
+  .hero-poster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-saturn-pilaster {
+    display: none;
+  }
+
+  .trajectory-header-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trajectory-header-grid > div {
+    border-block-end: 1px solid var(--am-inconel);
+  }
+
+  .lacquer-slabs-grid,
+  .identity-crest-stage,
+  .identity-telemetry-table,
+  .letterhead-msc-header,
+  .fp-top-table,
+  .fp-diagram-bay,
+  .calling-cards-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .crest-hero-box,
+  .letterhead-msc-header > div,
+  .fp-cell {
+    border-inline-end: 0;
+    border-block-end: 1px solid currentColor;
+  }
+
+  .segmented-switch {
+    inline-size: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .segmented-option {
+    padding-inline: 0.5rem;
+  }
+
+  .giant-wordmark {
+    letter-spacing: 0.14em;
+    padding-inline-start: 0.14em;
+  }
+
+  .letterhead-ziggurat-frame {
+    min-block-size: auto;
+  }
+}
