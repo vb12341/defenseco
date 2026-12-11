@@ -116,7 +116,10 @@ h1 {
   text-wrap: balance;
 }
 
-figure { position: relative; }
+figure {
+  container-type: inline-size;
+  justify-content: center;
+}
 
 .plate {
   display: block;
@@ -125,8 +128,11 @@ figure { position: relative; }
   box-sizing: border-box;
   inline-size: 100%;
   block-size: 0;
-  min-block-size: min(38vw, 55svh);
+  /* Keep the crown and hanging gondola in view, even on a short laptop. */
+  min-block-size: 49cqi;
+  max-block-size: 131cqi;
   object-fit: cover;
+  object-position: 73% 43%;
   border: 1px solid var(--brass);
 }
 
@@ -181,7 +187,9 @@ input::-moz-range-thumb {
 figure:fullscreen { background: var(--paper); }
 figure:fullscreen video {
   min-block-size: 0;
+  max-block-size: none;
   object-fit: contain;
+  object-position: center;
   background: black;
   border: none;
 }
@@ -200,6 +208,15 @@ dialog::backdrop { background: rgb(17 19 21 / 45%); }
 form { display: flex; align-items: center; justify-content: space-between; border-bottom: 2px solid; }
 h2 { font-size: 1.875rem; line-height: 1.08; letter-spacing: -.035em; }
 address { font-style: normal; margin-block-end: 1.5rem; }
+
+@media (width > 50rem) and (min-aspect-ratio: 7/5) {
+  .sheet {
+    padding-block: 2.25rem 2.5rem;
+    max-inline-size: clamp(62rem, 210svh - 30rem, 110rem);
+  }
+  header { min-block-size: 3.5rem; }
+  h1 { margin-block: 1rem 1.125rem; font-size: clamp(1.75rem, min(3.78vw, 6svh), 4.125rem); }
+}
 
 @media (width <= 50rem) {
   .sheet { padding: 1.75rem 2rem 2rem; }
@@ -224,7 +241,6 @@ address { font-style: normal; margin-block-end: 1.5rem; }
   .title { letter-spacing: .06em; }
   .time { font-size: .625rem; }
   .still { flex-direction: column; gap: .5rem; }
-  .plate { min-block-size: 60vw; }
 }
 
 @media (width <= 23rem) {

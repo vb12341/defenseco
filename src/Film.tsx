@@ -68,8 +68,8 @@ export function Film() {
   if (!__FILM__.src || failed) {
     return (
       <figure>
-        <img className="plate" src={poster} width="1536" height="864"
-          alt={__FILM__.poster ? 'Stratosphere film still' : 'A sunlit Art Deco gantry under clear blue skies'} />
+        <img className="plate" src={poster} width="1920" height="1080" fetchPriority="high"
+          alt={__FILM__.poster ? 'A white DefenseCo balloon above a sunlit cloud deck' : 'A sunlit Art Deco gantry under clear blue skies'} />
         <figcaption className="still">
           <span>{__FILM__.poster ? 'Stratosphere' : 'DefenseCo Aerospace'}</span>
           <span>{failed ? 'Film unavailable' : 'El Segundo · Washington, D.C.'}</span>
@@ -105,7 +105,7 @@ export function Film() {
               setElapsed(event.target.valueAsNumber)
             }} />
         </label>
-        <span className="time">{time(elapsed)} / {time(duration)}</span>
+        <span className="time">{time(elapsed)}{duration > 0 && ` / ${time(duration)}`}</span>
         <button className="fullscreen" onClick={toggleFullscreen}
           aria-label={fullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>
           <span>{fullscreen ? 'Exit' : 'Fullscreen'}</span>
