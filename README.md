@@ -8,14 +8,13 @@ Run `npm ci` with Node 22.13+ and `npm run dev`. The page uses the
 [Bright Apollo direction](https://www.figma.com/design/2Q0kvLfI0H47OP8vbvYV2p?node-id=6-409)
 with local fonts and artwork.
 
-Place `stratosphere.mp4` and `stratosphere-poster.png` in `public/media/` and restart
-Vite or rebuild. The site detects each file at startup. Without the film, the page
-shows the poster or the Figma gantry plate without playback controls.
+The 12-second film and its poster live in `public/media/`. If replacing the film,
+update the crop timing in `src/Film.tsx` for the new edit and restart Vite or rebuild.
+Without the film, the page shows the poster or the Figma gantry plate without playback controls.
 
 - `npm run build` type-checks and builds the production site. `npm run preview` serves it locally.
-- `npm test` runs desktop and mobile Playwright checks with installed Chrome and FFmpeg
-  (libx264). It uses a short test clip under `build/fixtures/`, never the production media.
-  Check the final film's framing and playback separately in the production preview.
+- `npm test` runs desktop and mobile Playwright checks using installed Chrome and
+  the production build, including a complete loop of the bundled film.
 
 ## Design Toolkit Setup
 

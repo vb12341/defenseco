@@ -128,11 +128,11 @@ figure {
   box-sizing: border-box;
   inline-size: 100%;
   block-size: 0;
-  /* Keep the crown and hanging gondola in view, even on a short laptop. */
-  min-block-size: 49cqi;
-  max-block-size: 131cqi;
+  /* Preserve the full height and enough width for the close-up lettering. */
+  min-block-size: 56.25cqi;
+  max-block-size: 105cqi;
   object-fit: cover;
-  object-position: 73% 43%;
+  object-position: var(--focus-x, 73%) center;
   border: 1px solid var(--brass);
 }
 
@@ -212,7 +212,7 @@ address { font-style: normal; margin-block-end: 1.5rem; }
 @media (width > 50rem) and (min-aspect-ratio: 7/5) {
   .sheet {
     padding-block: 2.25rem 2.5rem;
-    max-inline-size: clamp(62rem, 210svh - 30rem, 110rem);
+    max-inline-size: clamp(57rem, 165svh - 25rem + 11.1vw, 110rem);
   }
   header { min-block-size: 3.5rem; }
   h1 { margin-block: 1rem 1.125rem; font-size: clamp(1.75rem, min(3.78vw, 6svh), 4.125rem); }

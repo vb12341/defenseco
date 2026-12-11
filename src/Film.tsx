@@ -9,6 +9,18 @@ function time(seconds: number) {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 }
 
+// Focal points in the 24 fps master. The close-up pans from the right edge.
+function frameFilm(player: HTMLVideoElement, seconds: number) {
+  const frame = Math.round(seconds * 24)
+  let x = 73
+  if (frame >= 60 && frame < 132) {
+    x = 100 - Math.max(0, frame - 94) * 48 / 37
+  } else if (frame >= 132 && frame < 216) {
+    x = 36
+  }
+  player.style.setProperty('--focus-x', `${x}%`)
+}
+
 export function Film() {
   const stage = useRef<HTMLElement>(null)
   const video = useRef<MobileVideo>(null)
@@ -21,6 +33,22 @@ export function Film() {
   const [duration, setDuration] = useState(0)
   const [message, setMessage] = useState('')
   const poster = __FILM__.poster ?? gantry
+
+  useEffect(() => {
+    const player = video.current
+    if (!player || failed) return
+    if (!player.requestVideoFrameCallback) {
+      const update = () => frameFilm(player, player.currentTime)
+      player.addEventListener('timeupdate', update)
+      return () => player.removeEventListener('timeupdate', update)
+    }
+    const update: VideoFrameRequestCallback = (_, { mediaTime }) => {
+      frameFilm(player, mediaTime)
+      callback = player.requestVideoFrameCallback(update)
+    }
+    let callback = player.requestVideoFrameCallback(update)
+    return () => player.cancelVideoFrameCallback(callback)
+  }, [failed])
 
   useEffect(() => {
     function onMotionChange() {

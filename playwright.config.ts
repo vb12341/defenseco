@@ -12,11 +12,7 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: [
-      'node tests/fixtures.mjs',
-      'vite build --mode test --outDir build/test-site',
-      'vite preview --mode test --outDir build/test-site --host 127.0.0.1 --port 4174 --strictPort',
-    ].join(' && '),
+    command: 'vite build --outDir build/test-site && vite preview --outDir build/test-site --host 127.0.0.1 --port 4174 --strictPort',
     url: 'http://127.0.0.1:4174',
   },
 })
