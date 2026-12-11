@@ -120,7 +120,8 @@ figure { position: relative; }
 
 .plate {
   display: block;
-  flex: 1;
+  flex: 1 0 0px;
+  contain: size;
   box-sizing: border-box;
   inline-size: 100%;
   block-size: 0;
@@ -202,7 +203,7 @@ address { font-style: normal; margin-block-end: 1.5rem; }
 
 @media (width <= 50rem) {
   .sheet { padding: 1.75rem 2rem 2rem; }
-  .sheet::before { inset: -12px; clip-path: inset(12px); }
+  .sheet::before { border-image-outset: 12px; }
   .fullscreen span { display: none; }
   .fullscreen { padding: 0; inline-size: 2.75rem; }
   .wordmark { inline-size: clamp(7rem, 29vw, 10.25rem); }
@@ -213,7 +214,7 @@ address { font-style: normal; margin-block-end: 1.5rem; }
 }
 
 @media (width <= 37.5rem) {
-  .sheet { padding: 1.75rem 1.5rem 2rem; }
+  .sheet { padding: 2.25rem 1.5rem 2.5rem; }
   header { min-block-size: 3.5rem; }
   .company { gap: .25rem; }
   .company span { font-size: 1rem; }

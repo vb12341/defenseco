@@ -2,6 +2,21 @@
 
 Aerospace & defense brand identity, `DESIGN.md` design system, stationery collateral, and flagship landing page.
 
+## Homepage
+
+Run `npm ci` with Node 22.13+ and `npm run dev`. The page uses the
+[Bright Apollo direction](https://www.figma.com/design/2Q0kvLfI0H47OP8vbvYV2p?node-id=6-409)
+with local fonts and artwork.
+
+Place `stratosphere.mp4` and `stratosphere-poster.png` in `public/media/` and restart
+Vite or rebuild. The site detects each file at startup. Without the film, the page
+shows the poster or the Figma gantry plate without playback controls.
+
+- `npm run build` type-checks and builds the production site. `npm run preview` serves it locally.
+- `npm test` runs desktop and mobile Playwright checks with installed Chrome and FFmpeg
+  (libx264). It uses a short test clip under `build/fixtures/`, never the production media.
+  Check the final film's framing and playback separately in the production preview.
+
 ## Design Toolkit Setup
 
 This repository comes pre-configured with Google's agent design toolkit:
